@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: sans-serif; padding: 20px; line-height: 1.6;">
+    <h1>DRF Full CRUD System</h1>
+
+    <form method="GET">
+        <select name="mode" onchange="this.form.submit()" style="padding: 8px;">
+            <option value="get" {% if mode == 'get' %}selected{% endif %}>GET: View & Edit List</option>
+            <option value="post" {% if mode == 'post' %}selected{% endif %}>POST: Add New Entry</option>
+        </select>
+    </form>
+    <hr>
+
+    {% if mode == 'post' %}
+        <h3>Create New Record</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="user" placeholder="Username" required>
+            <input type="text" name="cid" placeholder="Contact ID" required>
+            <button type="submit" style="background-color: green; color: white;">Create (POST)</button>
+        </form>
+    {% else %}
+        <h3>Database Records</h3>
+        <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+            <tr style="background-color: #eee;">
+                <th>ID</th><th>Username</th><th>Contact ID</th><th>Actions</th>
+            </tr>
+            {% for item in contacts %}
+            <tr>
+                <form method="POST">
+                    {% csrf_token %}
+                    <td>{{ item.id }}<input type="hidden" name="id" value="{{ item.id }}"></td>
+                    <td><input type="text" name="user" value="{{ item.username }}"></td>
+                    <td><input type="text" name="cid" value="{{ item.contactid }}"></td>
+                    <td>
+                        <button type="submit" name="_method" value="put" style="background-color: blue; color: white;">Update (PUT)</button>
+                        <button type="submit" name="_method" value="delete" style="background-color: red; color: white;">Delete (DELETE)</button>
+                    </td>
+                </form>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>
